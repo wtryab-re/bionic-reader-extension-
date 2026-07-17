@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="flowcus-popup-root">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="logo">F</div>
+        <div>
+          <h3>Flowcus</h3>
+          <p>Bionic ADHD Reader v1.0</p>
+        </div>
+      </div>
+      <button id="masterToggle" class="btn"><span>⏻</span> <span>ENABLE</span></button>
+    </div>
+
+    <!-- Main Settings Panel -->
+    <div id="settingsPanel" class="content">
+      
+      <!-- 1. BIONIC EMBOLDENER CARD (CONSOLIDATED) -->
+      <div class="card" id="bionicCard">
+        <div class="row">
+          <div class="title-with-icon">
+            <span class="icon text-rose">✦</span>
+            <span class="title-text">Bionic Emboldener</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="bionicToggle" checked>
+            <span class="slider round emerald-theme"></span>
+          </label>
+        </div>
+
+        <div id="bionicSub" class="sub-panel">
+          <!-- Anchor Position -->
+          <div class="row-sub">
+            <span class="sub-label">Anchor Position:</span>
+            <div class="style-toggle-group">
+              <button id="styleMiddleBtn" class="style-btn active">Middle letters</button>
+              <button id="styleClassicBtn" class="style-btn">Bionic classic</button>
+            </div>
+          </div>
+          
+          <!-- Focal Weight -->
+          <div class="slider-container">
+            <div class="slider-label-row">
+              <span>Focal Weight:</span>
+              <strong id="weightVal" class="text-rose">40%</strong>
+            </div>
+            <input type="range" id="bionicRatio" min="0.2" max="0.8" step="0.05" value="0.4" class="accent-rose">
+          </div>
+
+          <!-- Highlight Tint Option (Nested) -->
+          <div class="nested-section" style="margin-top: 10px; border-top: 1px solid rgba(224, 231, 255, 0.4); padding-top: 10px;">
+            <div class="row" style="font-size: 11px; color: #4F46E5; margin-bottom: 6px;">
+              <span>Highlight Tint:</span>
+            </div>
+            <div class="color-presets">
+              <button class="preset-btn font-bold-consistent" data-color="" id="presetDefault">
+                <span class="color-circle" style="background-color: #E2E8F0;"></span>
+                <span>Dark/Light</span>
+              </button>
+              <button class="preset-btn font-bold-consistent" data-color="#FF6B35">
+                <span class="color-circle" style="background-color: #FF6B35;"></span>
+                <span>ADHD Orange</span>
+              </button>
+              <button class="preset-btn font-bold-consistent" data-color="#10B981">
+                <span class="color-circle" style="background-color: #10B981;"></span>
+                <span>Focus Mint</span>
+              </button>
+              <button class="preset-btn font-bold-consistent" data-color="#6366F1">
+                <span class="color-circle" style="background-color: #6366F1;"></span>
+                <span>Calm Indigo</span>
+              </button>
+              <button class="preset-btn font-bold-consistent" data-color="#D946EF">
+                <span class="color-circle" style="background-color: #D946EF;"></span>
+                <span>Cosmic Magenta</span>
+              </button>
+            </div>
+            <div class="custom-color-row" id="customColorRow">
+              <span>Custom hex:</span>
+              <input type="text" id="customColorText" placeholder="#FF6B35" class="hex-input">
+              <input type="color" id="highlightColor" value="#FF6B35" class="color-picker-input">
+            </div>
+          </div>
+
+          <!-- Legibility Font Option (Nested) -->
+          <div class="nested-section" style="margin-top: 10px; border-top: 1px solid rgba(224, 231, 255, 0.4); padding-top: 10px;">
+            <div class="row" style="font-size: 11px; color: #4F46E5; margin-bottom: 8px;">
+              <span>Legibility Font Override:</span>
+              <label class="switch">
+                <input type="checkbox" id="fontToggle">
+                <span class="slider round amber-theme"></span>
+              </label>
+            </div>
+            <div class="font-grid" id="fontGrid">
+              <button class="font-btn active font-bold-consistent" data-font="System">
+                <span class="font-title">System</span>
+                <span class="font-desc">Default Font</span>
+              </button>
+              <button class="font-btn font-bold-consistent" data-font="Verdana">
+                <span class="font-title">Verdana</span>
+                <span class="font-desc">Highly Readable</span>
+              </button>
+              <button class="font-btn font-bold-consistent" data-font="Open Sans">
+                <span class="font-title">Open Sans</span>
+                <span class="font-desc">Highly Readable</span>
+              </button>
+              <button class="font-btn font-bold-consistent" data-font="Comic Neue">
+                <span class="font-title">Comic Neue</span>
+                <span class="font-desc">Dyslexia Friendly</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ACOUSTIC SHIELD CARD -->
+      <div class="card" id="audioCard">
+        <div class="row">
+          <div class="title-with-icon">
+            <span class="icon text-emerald">🎵</span>
+            <span class="title-text">Acoustic Shield</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="audioToggle">
+            <span class="slider round emerald-theme"></span>
+          </label>
+        </div>
+
+        <div id="audioSub" class="sub-panel hide">
+          <div class="row-sub flex-col">
+            <span class="sub-label mb-4">Audio Profile:</span>
+            <div class="profile-grid">
+              <button class="profile-btn active font-bold-consistent" data-mode="mix">ADHD Mix</button>
+              <button class="profile-btn font-bold-consistent" data-mode="brown">Brownian</button>
+              <button class="profile-btn font-bold-consistent" data-mode="sine">40Hz Sine</button>
+            </div>
+          </div>
+
+          <div class="slider-container" style="padding-bottom: 10px;">
+            <div class="slider-label-row">
+              <span>Shield Volume:</span>
+              <strong id="volumeVal" class="text-indigo">50%</strong>
+            </div>
+            <input type="range" id="audioVolume" min="0" max="1" step="0.05" value="0.5" class="accent-emerald">
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+    </div>
+
+    <!-- Disabled Warning Bar -->
+    <div id="disabledWarning" class="warning-bar hide">
+      <span class="warning-pulse"></span>
+      <span>Extension disabled. Master switch overrides all.</span>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer" style="padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 9px; border-top: 1px solid #E0E7FF; background-color: #EEF2F6;">
+      <div class="footer-left" style="display: flex; align-items: center; gap: 4px; font-weight: 600; color: #6366F1;">
+        <span class="info-icon">ℹ</span>
+        <span>Local storage active</span>
+      </div>
+      <div style="font-size: 8px; color: #818CF8; font-style: italic; font-weight: normal;">
+        Try refreshing page if needed
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

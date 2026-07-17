@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Flowcus - Bionic ADHD Reader",
+  "version": "1.0.0",
+  "description": "ADHD reading assistant. Bolds the middle of words, plays acoustic focus shields, and overrides page typography for premium legibility.",
+  "permissions": [
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Open Flowcus Dashboard"
+  }
+}
